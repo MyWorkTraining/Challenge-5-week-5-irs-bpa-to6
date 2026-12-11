@@ -1,0 +1,7 @@
+{
+  "feature": "other_income_amt",
+  "training_average": 7584.05,
+  "batch_average": 14959.356,
+  "action": "retrain",
+  "reason": "other_income_amt's average almost doubled (7584.05 to 14959.356, a 97% change), far more than any other feature, so the champion (version 1) now scores returns with other income unlike any it was trained on. Rolling back doesn't help: version 3 was trained without other income and missed the cases the review team named, and version 2 missed returns with an empty deduction line. Retrain version 1's features on returns from the later season, and keep the current champion until the new version's evaluation is checked. Next I will watch agi_amt and total_income, which moved with it (about 12%), and whether other_income_amt starts deciding the score on its own."
+}

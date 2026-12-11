@@ -45,14 +45,16 @@ def test_a_refused_call_gives_no_score_now():
     """Yours: a 401 response (one test is enough; a 403 is handled the same way). Start from the first test: copy its
     two lines, change answer(200, {...}) to answer(401), and assert scoring.NO_SCORE instead of "yes"."""
     setup_module()
-    ...
+    with mock.patch.object(requests, "post", return_value=answer(401)):
+        assert scoring.get_score(ONE_RETURN) == scoring.NO_SCORE
 
 
 def test_a_bad_request_gives_no_score_now():
     """Yours: a 400 response, as when a required field is left out. Start from the first test: copy its two lines,
     change answer(200, {...}) to answer(400), and assert scoring.NO_SCORE instead of "yes"."""
     setup_module()
-    ...
+    with mock.patch.object(requests, "post", return_value=answer(400)):
+        assert scoring.get_score(ONE_RETURN) == scoring.NO_SCORE
 
 
 def test_no_answer_in_time_gives_no_score_now():
@@ -60,7 +62,8 @@ def test_no_answer_in_time_gives_no_score_now():
     instead of return_value: mock.patch.object(requests, "post", side_effect=requests.exceptions.Timeout).
     Assert scoring.NO_SCORE."""
     setup_module()
-    ...
+    with mock.patch.object(requests, "post", side_effect=requests.exceptions.Timeout):
+        assert scoring.get_score(ONE_RETURN) == scoring.NO_SCORE
 
 
 def test_the_call_keeps_its_contract():
@@ -72,4 +75,9 @@ def test_the_call_keeps_its_contract():
     3) Assert three things: the columns inside json's "dataframe_split" equal FIELDS; a timeout is set (any value);
        headers' "Authorization" starts with "Bearer "."""
     setup_module()
-    ...
+    with mock.patch.object(requests, "post", return_value=answer(200, {"predictions": ["no"]})) as post:
+        scoring.get_score(ONE_RETURN)
+    sent = post.call_args.kwargs
+    assert sent["json"]["dataframe_split"]["columns"] == FIELDS
+    assert sent["timeout"]
+    assert sent["headers"]["Authorization"].startswith("Bearer ")

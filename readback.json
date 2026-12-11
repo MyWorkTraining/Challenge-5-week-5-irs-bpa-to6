@@ -1,0 +1,25 @@
+{
+  "model": "course.learner_13.case_selection_model",
+  "model_description": "The Lakeview examination group's case-selection model: it gives each case a score (yes or no), a relative risk indicator for training, never a finding about a taxpayer.",
+  "aliases": {
+    "champion": "1"
+  },
+  "versions": [
+    {
+      "version": "1",
+      "run_id": "64cc77349fae490295e9a48073cdb183",
+      "description": "Week 4's logistic regression, trained on the course's training table course.returns.model_train with week 4's twelve features, including other income (other_income_amt)."
+    },
+    {
+      "version": "2",
+      "run_id": "92f7925b61f8434ea8df60dc869f4a9c",
+      "description": "Version 2 is not in use. It missed 5 returns with an empty deduction line that version 1 selected. champion is back on version 1."
+    },
+    {
+      "version": "3",
+      "run_id": "f0b4e80dfc3f4b079c72b0aee4ea5a3f",
+      "description": "Rolled back to version 1: this candidate was trained without the other income field (other_income_amt, line 8). The case review team's message shows it selected 8 of 15 returns where the exam changed the tax, against 14 for version 1, and missed CS-2026-0412, CS-2026-0419, CS-2026-0423, CS-2026-0431, CS-2026-0436 and CS-2026-0440, each with other income above $15,000."
+    }
+  ],
+  "read_at": "2026-12-11T14:24:56+00:00"
+}
